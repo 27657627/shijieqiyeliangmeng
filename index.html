@@ -1,0 +1,339 @@
+<!DOCTYPE html> 
+<html lang="zh-CN"> 
+<head> 
+  <meta charset="UTF-8"> 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+  <title>中汽惠众汽车科技 | 专业汽车广告设计制作</title> 
+  <!-- Tailwind CSS --> 
+  <script src="https://cdn.tailwindcss.com"></script>  
+  <!-- Font Awesome --> 
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css"  rel="stylesheet"> 
+  <!-- Chart.js  --> 
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>  
+  <!-- Google Fonts --> 
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"  rel="stylesheet"> 
+  
+  <!-- Tailwind 配置 --> 
+  <script> 
+    tailwind.config  = { 
+      theme: { 
+        extend: { 
+          colors: { 
+            primary: '#0F3460', 
+            secondary: '#E94560', 
+            accent: '#FF9800', 
+            dark: '#1A1A2E', 
+            light: '#F5F5F5', 
+          }, 
+          fontFamily: { 
+            inter: ['Inter', 'sans-serif'], 
+          }, 
+        }, 
+      } 
+    } 
+  </script> 
+  
+  <!-- 自定义工具类 --> 
+  <style type="text/tailwindcss"> 
+    @layer utilities { 
+      .content-auto { 
+        content-visibility: auto; 
+      } 
+      .text-shadow { 
+        text-shadow: 0 2px 4px rgba(0,0,0,0.3); 
+      } 
+      .transition-custom { 
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); 
+      } 
+      .card-hover { 
+        transition: transform 0.3s ease, box-shadow 0.3s ease; 
+      } 
+      .card-hover:hover { 
+        transform: translateY(-8px); 
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04); 
+      } 
+    } 
+  </style> 
+  
+  <style> 
+    html { 
+      scroll-behavior: smooth; 
+    } 
+    
+    body { 
+      font-family: 'Inter', sans-serif; 
+    } 
+    
+    .hero-gradient { 
+      background: linear-gradient(to right, rgba(15, 52, 96, 0.9), rgba(26, 26, 46, 0.7)), url('https://picsum.photos/id/1071/1920/1080');  
+      background-size: cover; 
+      background-position: center; 
+      background-attachment: fixed; 
+    } 
+    
+    .testimonial-slider { 
+      scroll-snap-type: x mandatory; 
+      scroll-behavior: smooth; 
+    } 
+    
+    .testimonial-slide { 
+      scroll-snap-align: start; 
+    } 
+    
+    .nav-scrolled { 
+      background-color: rgba(15, 52, 96, 0.95); 
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); 
+    } 
+    
+    .progress-bar { 
+      height: 3px; 
+      background-color: #FF9800; 
+      position: fixed; 
+      top: 0; 
+      left: 0; 
+      z-index: 50; 
+      width: 0%; 
+    } 
+    
+    /* 加载动画 */ 
+    .loader { 
+      width: 48px; 
+      height: 48px; 
+      border: 5px solid #F5F5F5; 
+      border-bottom-color: #FF9800; 
+      border-radius: 50%; 
+      animation: rotation 1s linear infinite; 
+    } 
+    
+    @keyframes rotation { 
+      0% { transform: rotate(0deg); } 
+      100% { transform: rotate(360deg); } 
+    } 
+    
+    /* 数字增长动画 */ 
+    .counter { 
+      transition: all 1s ease-out; 
+    } 
+  </style> 
+</head> 
+ 
+<body class="bg-light font-inter text-gray-800 overflow-x-hidden"> 
+  <!-- 进度条 --> 
+  <div class="progress-bar" id="progressBar"></div> 
+  
+  <!-- 导航栏 --> 
+  <nav id="mainNav" class="fixed w-full top-0 z-40 transition-all duration-300 py-4"> 
+    <div class="container mx-auto px-4 md:px-6"> 
+      <div class="flex justify-between items-center"> 
+        <a href="#" class="flex items-center space-x-2"> 
+          <span class="text-accent text-3xl"><i class="fa fa-car"></i></span> 
+          <span class="text-white text-2xl font-bold tracking-tight">中汽惠众汽车广告设计</span> 
+        </a> 
+        
+        <!-- 桌面导航 --> 
+        <div class="hidden md:flex items-center space-x-8"> 
+          <a href="#services" class="text-white hover:text-accent transition-custom font-medium">服务</a> 
+          <a href="#portfolio" class="text-white hover:text-accent transition-custom font-medium">案例</a> 
+          <a href="#team" class="text-white hover:text-accent transition-custom font-medium">团队</a> 
+          <a href="#testimonials" class="text-white hover:text-accent transition-custom font-medium">客户评价</a> 
+          <a href="#faq" class="text-white hover:text-accent transition-custom font-medium">常见问题</a> 
+          <a href="#contact" class="bg-accent hover:bg-accent/90 text-white px-6 py-2 rounded-full transition-custom font-semibold shadow-lg hover:shadow-xl"> 
+            立即咨询 
+          </a> 
+        </div> 
+        
+        <!-- 移动端菜单按钮 --> 
+        <button id="menuBtn" class="md:hidden text-white text-2xl focus:outline-none"> 
+          <i class="fa fa-bars"></i> 
+        </button> 
+      </div> 
+    </div> 
+    
+    <!-- 移动端菜单 --> 
+    <div id="mobileMenu" class="hidden md:hidden bg-primary/98 absolute w-full py-4 px-4 shadow-lg"> 
+      <div class="flex flex-col space-y-4"> 
+        <a href="#services" class="text-white hover:text-accent transition-custom font-medium py-2">服务</a> 
+        <a href="#portfolio" class="text-white hover:text-accent transition-custom font-medium py-2">案例</a> 
+        <a href="#team" class="text-white hover:text-accent transition-custom font-medium py-2">团队</a> 
+        <a href="#testimonials" class="text-white hover:text-accent transition-custom font-medium py-2">客户评价</a> 
+        <a href="#faq" class="text-white hover:text-accent transition-custom font-medium py-2">常见问题</a> 
+        <a href="#contact" class="bg-accent hover:bg-accent/90 text-white px-6 py-3 rounded-full transition-custom font-semibold text-center shadow-lg"> 
+          立即咨询 
+        </a> 
+      </div> 
+    </div> 
+  </nav> 
+ 
+  <!-- 英雄区域 --> 
+  <section class="hero-gradient min-h-screen flex items-center relative"> 
+    <div class="absolute inset-0 bg-black opacity-20"></div> 
+    <div class="container mx-auto px-4 md:px-6 relative z-10 py-20"> 
+      <div class="max-w-3xl"> 
+        <h1 class="text-[clamp(2.5rem,6vw,4.5rem)] font-bold text-white leading-tight text-shadow mb-6"> 
+          打造令人<span class="text-accent">惊叹</span>的<br>汽车广告体验 
+        </h1> 
+        <p class="text-[clamp(1rem,2vw,1.25rem)] text-gray-100 mb-8 max-w-2xl"> 
+          我们专注于汽车行业的广告创意设计与制作，通过专业的视觉语言和营销策略，提升您的品牌影响力和市场竞争力。 
+        </p> 
+        <div class="flex flex-col sm:flex-row gap-4"> 
+          <a href="#contact" class="bg-accent hover:bg-accent/90 text-white px-8 py-4 rounded-full transition-custom font-semibold text-lg shadow-xl hover:shadow-2xl text-center"> 
+            开始您的项目 
+          </a> 
+          <a href="#portfolio" class="bg-transparent border-2 border-white hover:border-accent text-white hover:text-accent px-8 py-4 rounded-full transition-custom font-semibold text-lg text-center"> 
+            查看案例 
+          </a> 
+        </div> 
+      </div> 
+    </div> 
+    
+    <!-- 向下滚动指示 --> 
+    <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce"> 
+      <a href="#services" class="text-white text-3xl opacity-80 hover:opacity-100 transition-custom"> 
+        <i class="fa fa-chevron-down"></i> 
+      </a> 
+    </div> 
+  </section> 
+ 
+  <!-- 数据统计 --> 
+  <section class="bg-primary py-16"> 
+    <div class="container mx-auto px-4 md:px-6"> 
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center"> 
+        <div class="counter-item"> 
+          <div class="text-accent text-4xl md:text-5xl font-bold mb-2 counter" data-target="150">150</div> 
+          <p class="text-white text-lg">成功案例</p> 
+        </div> 
+        <div class="counter-item"> 
+          <div class="text-accent text-4xl md:text-5xl font-bold mb-2 counter" data-target="50">50</div> 
+          <p class="text-white text-lg">汽车品牌</p> 
+        </div> 
+        <div class="counter-item"> 
+          <div class="text-accent text-4xl md:text-5xl font-bold mb-2 counter" data-target="12">12</div> 
+          <p class="text-white text-lg">行业经验</p> 
+        </div> 
+        <div class="counter-item"> 
+          <div class="text-accent text-4xl md:text-5xl font-bold mb-2 counter" data-target="98">98</div> 
+          <p class="text-white text-lg">客户满意度(%)</p> 
+        </div> 
+      </div> 
+    </div> 
+  </section> 
+ 
+  <!-- 服务介绍 --> 
+  <section id="services" class="py-20 bg-gray-50"> 
+    <div class="container mx-auto px-4 md:px-6"> 
+      <div class="text-center mb-16"> 
+        <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold text-primary mb-4">我们的专业服务</h2> 
+        <p class="text-gray-600 max-w-2xl mx-auto text-lg">我们提供全方位的汽车广告设计与制作服务，从创意构思到最终执行，为您打造独特而有效的广告方案</p> 
+        <div class="w-24 h-1 bg-accent mx-auto mt-6 rounded-full"></div> 
+      </div> 
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"> 
+        <!-- 服务卡片 1 --> 
+        <div class="bg-white rounded-xl shadow-lg p-8 card-hover"> 
+          <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-6"> 
+            <i class="fa fa-camera text-2xl text-primary"></i> 
+          </div> 
+          <h3 class="text-xl font-bold text-primary mb-4">汽车摄影</h3> 
+          <p class="text-gray-600 mb-6">专业汽车摄影服务，捕捉车辆的每一个细节与美感，展现产品的卓越品质与设计理念。</p> 
+          <ul class="space-y-2 mb-6"> 
+            <li class="flex items-center text-gray-600"> 
+              <i class="fa fa-check text-accent mr-2"></i> 专业摄影团队 
+            </li> 
+            <li class="flex items-center text-gray-600"> 
+              <i class="fa fa-check text-accent mr-2"></i> 影棚与外景拍摄 
+            </li> 
+            <li class="flex items-center text-gray-600"> 
+              <i class="fa fa-check text-accent mr-2"></i> 后期精修处理 
+            </li> 
+          </ul> 
+          <a href="#contact" class="text-primary font-semibold hover:text-accent transition-custom inline-flex items-center"> 
+            了解更多 <i class="fa fa-arrow-right ml-2"></i> 
+          </a> 
+        </div> 
+        
+        <!-- 服务卡片 2 --> 
+        <div class="bg-white rounded-xl shadow-lg p-8 card-hover"> 
+          <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-6"> 
+            <i class="fa fa-video-camera text-2xl text-primary"></i> 
+          </div> 
+          <h3 class="text-xl font-bold text-primary mb-4">广告视频制作</h3> 
+          <p class="text-gray-600 mb-6">高质量汽车广告视频制作，通过动态影像讲述品牌故事，激发消费者的情感共鸣与购买欲望。</p> 
+          <ul class="space-y-2 mb-6"> 
+            <li class="flex items-center text-gray-600"> 
+              <i class="fa fa-check text-accent mr-2"></i> 创意剧本开发 
+            </li> 
+            <li class="flex items-center text-gray-600"> 
+              <i class="fa fa-check text-accent mr-2"></i> 专业拍摄团队 
+            </li> 
+            <li class="flex items-center text-gray-600"> 
+              <i class="fa fa-check text-accent mr-2"></i> 后期剪辑特效 
+            </li> 
+          </ul> 
+          <a href="#contact" class="text-primary font-semibold hover:text-accent transition-custom inline-flex items-center"> 
+            了解更多 <i class="fa fa-arrow-right ml-2"></i> 
+          </a> 
+        </div> 
+        
+        <!-- 服务卡片 3 --> 
+        <div class="bg-white rounded-xl shadow-lg p-8 card-hover"> 
+          <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-6"> 
+            <i class="fa fa-paint-brush text-2xl text-primary"></i> 
+          </div> 
+          <h3 class="text-xl font-bold text-primary mb-4">平面广告设计</h3> 
+          <p class="text-gray-600 mb-6">创意平面广告设计，包括海报、宣传册、户外广告等，打造具有视觉冲击力的品牌形象。</p> 
+          <ul class="space-y-2 mb-6"> 
+            <li class="flex items-center text-gray-600"> 
+              <i class="fa fa-check text-accent mr-2"></i> 品牌视觉设计 
+            </li> 
+            <li class="flex items-center text-gray-600"> 
+              <i class="fa fa-check text-accent mr-2"></i> 广告创意构思 
+            </li> 
+            <li class="flex items-center text-gray-600"> 
+              <i class="fa fa-check text-accent mr-2"></i> 多媒介适配 
+            </li> 
+          </ul> 
+          <a href="#contact" class="text-primary font-semibold hover:text-accent transition-custom inline-flex items-center"> 
+            了解更多 <i class="fa fa-arrow-right ml-2"></i> 
+          </a> 
+        </div> 
+        
+        <!-- 服务卡片 4 --> 
+        <div class="bg-white rounded-xl shadow-lg p-8 card-hover"> 
+          <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-6"> 
+            <i class="fa fa-laptop text-2xl text-primary"></i> 
+          </div> 
+          <h3 class="text-xl font-bold text-primary mb-4">数字营销方案</h3> 
+          <p class="text-gray-600 mb-6">定制化汽车数字营销策略，通过社交媒体、搜索引擎和内容营销 
+                    </div> 
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <!-- 原有头部代码保持不变 -->
+</head>
+<body>
+  <!-- 网站所有原有内容 -->
+         </div>
+      </div>
+  <!-- 新增的ICP备案信息 -->
+  <footer class="bg-primary text-white py-8">
+    <div class="container mx-auto px-4">
+      <div class="flex flex-col md:flex-row justify-between items-center">
+        <div class="mb-4 md:mb-0">
+          <h3 class="text-xl font-bold">中汽惠众汽车科技（北京）有限公司</h3>
+          <p class="mt-2">专业汽车广告设计制作服务</p>
+        </div>
+        <div>
+          <p>© 2025  保留所有权利。</p>
+          <!-- ICP备案信息 -->
+          <div class="mt-2 text-sm opacity-80">
+            <a href="https://beian.miit.gov.cn/"  target="_blank" 
+               class="text-white hover:text-secondary transition-custom">
+              京ICP备15025509号-1
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
